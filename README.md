@@ -70,9 +70,7 @@ python easyllm.py check
 
 ## 使用训练好的模型续写故事
 
-> 源码仓库不包含大体积权重与数据文件。请从本仓库的 [GitHub Releases](https://github.com/zty-byte/EasyLLM-From-Scratch/releases) 下载配套附件后解压到仓库根目录（解压后的目录与 SHA-256 校验规则见 [manifests/README.md](manifests/README.md)）：
-> - 仅体验文本生成：只需下载 `easyllm-models.zip`（包含 `weights/*.pt`、`weights/pairs.npz` 和 `tokenizer/`）。
-> - 复测全量指标或重新训练：再下载 `easyllm-data.zip`（包含 `data/*.npy` 等）。
+> 源码仓库不包含大体积权重文件。请从 [Release v1.0.0](https://github.com/zty-byte/EasyLLM-From-Scratch/releases/tag/v1.0.0) 下载 **`easyllm-models.zip`**（约 260 MB，含 `weights/*.pt`、`weights/pairs.npz` 和 `tokenizer/`），直接解压到仓库根目录（校验清单见 [manifests/README.md](manifests/README.md)）。
 
 ~~~bash
 python easyllm.py verify --assets models
@@ -84,9 +82,9 @@ python easyllm.py play --model S2 --device cpu
 
 以上节选自 [D1 生成样例](analysis/story.json)。模型仅在英文儿童故事语料上训练，用于故事续写演示，不保证事实问答或算术推理正确。Windows 用户配置环境后也可直接双击 [Start.cmd](Start.cmd) 进入交互模式。
 
-### 复测与复训
+### 复测与复训（可选）
 
-解压 `easyllm-data.zip` 到仓库根目录后，可运行：
+为控制 Release 体积，约 1.6 GB 的已分词数据集未直接托管在 GitHub Releases。如需复测全量指标或从头复训，可参考 [manifests/README.md](manifests/README.md) 通过 [src/rebuild.py](src/rebuild.py) 从公开数据源重建清洗后的 `data/` 数组，随后运行：
 
 ~~~bash
 python easyllm.py verify

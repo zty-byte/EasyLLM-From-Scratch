@@ -2,7 +2,7 @@
 
 ## 1 · 快速上手与校验
 
-1. 按 [README.md](../README.md) 安装环境（Windows GPU 用户请先安装 CUDA 版 PyTorch）。如需运行训练好的模型，从 GitHub Releases 下载 `easyllm-models.zip` 解压到仓库根目录；如需复测全量指标或复训，再解压 `easyllm-data.zip`。Windows 环境配置完成后也可直接双击 `Start.cmd`（优先使用 `.venv`，其次使用已激活环境或 `PATH` 中的 Python）。
+1. 按 [README.md](../README.md) 安装环境（Windows GPU 用户请先安装 CUDA 版 PyTorch）。从 [Release v1.0.0](https://github.com/zty-byte/EasyLLM-From-Scratch/releases/tag/v1.0.0) 下载 `easyllm-models.zip` 并解压到仓库根目录即可体验模型生成；如需全量指标复测或复训，可按 [manifests/README.md](../manifests/README.md) 通过 `src/rebuild.py` 重建 `data/` 数组。Windows 环境配置完成后也可直接双击 `Start.cmd`（优先使用 `.venv`，其次使用已激活环境或 `PATH` 中的 Python）。
 2. 进入交互模式后直接回车可试用蓝钥匙故事示例，也可输入任意英文开头续写；每次输入重置 KV Cache，随机种子从 42 递增，输入 `/q` 退出。
 3. 先用 `verify` 校验解压后的附件，用 `check` 运行离线单测（`check` 不依赖任何附件）：
 
@@ -12,7 +12,7 @@ python easyllm.py verify --assets models
 python easyllm.py play --prompt "Once upon a time, a little fox found a blue key." --max-new 180
 ~~~
 
-解压 `easyllm-data.zip` 后，可复测完整验证集指标：
+准备好本地 `data/` 数组后，可复测完整验证集指标：
 
 ~~~bash
 python easyllm.py verify
