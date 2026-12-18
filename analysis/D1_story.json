@@ -1,0 +1,18 @@
+{
+  "run": "weights",
+  "checkpoint": "D1.pt",
+  "data": "valid_sample.npy",
+  "context": 512,
+  "stride": 64,
+  "amp": false,
+  "metrics": [
+    {
+      "temperature": 1.0,
+      "tokens": 247825,
+      "loss": 1.0949167557487016,
+      "ppl": 2.988933861475531
+    }
+  ],
+  "top1": 0.6956239281751235,
+  "seconds": 4.528622400001041
+}

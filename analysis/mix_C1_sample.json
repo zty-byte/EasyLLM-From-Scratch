@@ -1,0 +1,18 @@
+{
+  "tokens": 247825,
+  "loss": 1.8244839441866236,
+  "ppl": 6.199594856478358,
+  "data": "valid_sample.npy",
+  "data_sha256": "f0343f2dc92def59e2171fb19fd645bf8089231cf91c379eb9c180350c6873f7",
+  "individual": {
+    "C1_compatible.pt": {
+      "tokens": 247825,
+      "loss": 1.8296514772062067,
+      "ppl": 6.231714385495619
+    }
+  },
+  "layout": "blocks",
+  "length": 64,
+  "stride": 64,
+  "seconds": 61.44862629999989
+}

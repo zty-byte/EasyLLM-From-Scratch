@@ -1,0 +1,34 @@
+{
+  "valid_sample": {
+    "val_tokens_matched": 0,
+    "train_tokens_matched": 0,
+    "val_stories_matched": 0,
+    "train_stories_matched": 0,
+    "max_len_at_least_64": 0,
+    "val_tokens": 247826
+  },
+  "dev": {
+    "val_tokens_matched": 0,
+    "train_tokens_matched": 0,
+    "val_stories_matched": 0,
+    "train_stories_matched": 0,
+    "max_len_at_least_64": 0,
+    "val_tokens": 479360
+  },
+  "test": {
+    "val_tokens_matched": 435,
+    "train_tokens_matched": 435,
+    "val_stories_matched": 6,
+    "train_stories_matched": 6,
+    "max_len_at_least_64": 80,
+    "val_tokens": 4350137
+  },
+  "excluded_indices": [
+    150033,
+    371525,
+    660757,
+    842225,
+    1501535,
+    2573171
+  ]
+}

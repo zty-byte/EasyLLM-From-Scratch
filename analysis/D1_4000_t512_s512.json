@@ -1,0 +1,19 @@
+{
+  "checkpoint": "iter4000.pt",
+  "run": "D1",
+  "file": "valid_sample.npy",
+  "data_sha256": "f0343f2dc92def59e2171fb19fd645bf8089231cf91c379eb9c180350c6873f7",
+  "length": 512,
+  "stride": 512,
+  "amp": false,
+  "metrics": [
+    {
+      "temperature": 1.0,
+      "tokens": 247825,
+      "loss": 1.4790372328004164,
+      "ppl": 4.388718332210489
+    }
+  ],
+  "seconds": 122.16332940000575,
+  "top1": 0.6208332492686371
+}

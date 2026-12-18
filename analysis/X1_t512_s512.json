@@ -1,0 +1,18 @@
+{
+  "checkpoint": "X1.pt",
+  "run": "weights",
+  "file": "valid_sample_bytes.npy",
+  "data_sha256": "a2210b5ab919daa52a0d637be1d11c30d52f8038ff6ac34ddeca2a06f3b22112",
+  "length": 512,
+  "stride": 512,
+  "amp": false,
+  "metrics": [
+    {
+      "temperature": 1.0,
+      "tokens": 1025075,
+      "loss": 0.5520982883031892,
+      "ppl": 1.7368937006665497
+    }
+  ],
+  "seconds": 76.70897739999054
+}

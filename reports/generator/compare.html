@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Easy-LLM · 实验曲线</title>
+<style>
+:root{--bg:#fcfdfd;--text:#132c3e;--sub:#506778;--line:#d9e3e7;--soft:#edf4f6;--accent:#006e64;--accentbg:#e2f4ef;--train:#3568b5;--raw:#b34b17;--ema:#008573;--short:#8254ad;--sample:#7d929d;--panel:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#101820;--text:#e8f0f4;--sub:#adc0cc;--line:#324755;--soft:#1b2a38;--accent:#7ce1c3;--accentbg:#143b37;--train:#8bbdff;--raw:#ffa979;--ema:#60d9b8;--short:#cea0ff;--sample:#91a9b7;--panel:#172631}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:0 auto;padding:32px 0 54px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4.3vw,37px);letter-spacing:-.04em;line-height:1.3}h2{font-size:19px}header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
+.eyebrow{color:var(--accent);letter-spacing:.15em;font-weight:650;font-size:12px;margin-bottom:6px}
+.meta,.info,small{font-size:13px;color:var(--sub)}.meta{margin-top:6px}.units{display:flex;gap:3px;padding:4px;background:var(--soft);border-radius:10px}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);padding:8px 13px;border-radius:7px;background:var(--panel);cursor:pointer;min-height:42px}button:hover,select:hover{border-color:var(--accent)}.units button{font-size:14px;border:0;background:none;color:var(--sub);font-weight:600}.units button[aria-pressed=true]{color:var(--accent);background:var(--panel);box-shadow:0 1px 4px #0001}
+.toolbar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding:24px 0 16px}label{font-size:13px;color:var(--sub)}label select{display:block;margin-top:4px;font-size:15px;max-width:100%;color:var(--text)}.pick{max-width:100%}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:15px;flex-wrap:wrap}#summary{font-size:23px;color:var(--accent);font-weight:650}#summary span{font-size:13px;color:var(--sub);font-weight:400;margin-right:10px}
+.params{display:flex;gap:13px 26px;flex-wrap:wrap;border-block:1px solid var(--line);padding:12px 0;margin:9px 0 15px;font-size:14px}.params span{color:var(--sub)}.params b{font-weight:600;color:var(--text);margin-left:8px}.legend{display:flex;flex-wrap:wrap;gap:5px 20px;margin:14px 0}
+.legend label{display:flex;align-items:center;cursor:pointer;gap:5px;color:var(--text);font-size:14px}.legend label input{margin:0;accent-color:var(--accent);width:16px;height:16px}.legend i{height:3px;width:16px;display:inline-block}
+figure{margin:0;position:relative}#plot{display:block;width:100%;height:315px;touch-action:pan-y;overflow:visible;outline-offset:3px}
+#plot text{font-family:inherit;font-size:12px;fill:var(--sub)}.readout{padding:11px 15px;background:var(--soft);display:flex;align-items:center;flex-wrap:wrap;gap:7px 22px;font-size:14px;min-height:48px}.readout b{font-weight:650}.readout span{white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:24px;cursor:ew-resize;margin:6px 0 5px}
+#insight{border-left:3px solid var(--accent);margin:12px 0 28px;padding:3px 0 3px 13px;font-size:14px}
+.tablebox{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 11px}th{color:var(--sub);font-weight:550;font-size:13px;background:var(--soft)}th:first-child,td:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td button{background:none;border:none;color:var(--accent);font-weight:650;padding:0 4px;min-height:29px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+tr.sel{background:var(--accentbg)}td.min{color:var(--accent);font-weight:700}tbody tr:hover{background:var(--soft)}.legend label.off{opacity:.62}
+#caption{margin-top:4px}.footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:660px){main{padding-top:20px;width:91%}header{gap:14px}.toolbar{display:grid;grid-template-columns:1fr;gap:8px}.toolbar select{width:100%}.toolbar label{min-width:0}.row{gap:2px;align-items:flex-start;flex-direction:column}.params{gap:5px 16px;font-size:13px}#plot{height:270px}.readout{padding:9px;font-size:13px;gap:4px 14px}.legend{gap:6px 15px}.legend label{min-height:30px}.meta{font-size:12px}td,th{padding:8px}td button{min-height:34px}}
+@media print{.units,input[type=range],.toolbar{display:none}.tablebox{overflow:visible}table{font-size:10px}th,td{padding:4px}tr{break-inside:avoid}#plot{height:240px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">EASY-LLM &nbsp; / &nbsp; TINYSTORIES V2</div><h1>验证损失实验曲线</h1><p class="meta" id="meta"></p></div>
+<div class="units" role="group" aria-label="计分单位"><button type="button" id="bpe" aria-pressed="true">原 BPE 词表</button><button type="button" id="byte" aria-pressed="false">字节级对照</button></div></header>
+<div class="toolbar"><label class="pick">实验<select id="run"></select></label><label>横轴<select id="axis"><option value="step">训练步数</option><option value="tokens">累计训练目标数</option></select></label></div>
+<section aria-labelledby="title"><div class="row"><h2 id="title"></h2><div id="summary"></div></div>
+<div class="params" id="params"></div><p id="source" class="info"></p>
+<div id="legend" class="legend" aria-label="可见曲线"></div>
+<figure><svg role="img" aria-label="训练与验证交叉熵曲线" id="plot"></svg>
+<figcaption class="readout" id="values" aria-live="polite"></figcaption></figure>
+<input type="range" id="point" min="0" max="1" value="1" aria-label="逐个查看采样点">
+<p id="insight"></p></section>
+<section aria-labelledby="results"><div class="row"><h2 id="results">完整验证样本 · 单个检查点</h2><label>排序<select id="order"><option value="val64">窗口 64 损失</option><option value="params">参数量</option><option value="trained">本轮训练量</option><option value="name">实验编号</option></select></label></div>
+<p class="info" id="caption"></p>
+<div class="tablebox"><table><thead><tr><th>实验</th><th>改动</th><th>参数 / 百万</th><th>训练量 / 百万</th><th>权重</th><th>步数</th><th>窗口 64</th><th>训练窗口</th><th>该窗口损失</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="footer info">表格按同一文件上的逐目标平均交叉熵计算，包含末尾不足一段的部分。窗口越长，可用的上文越多。横向比较建议先看窗口 64。末步实验只显示同一份权重的分数，组合模型、滑动窗口和独立复核结果另见报告。</p></section>
+</main>
+<script type="application/json" id="records">__RUNS__</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), all=JSON.parse(by('records').textContent);
+const colors=['var(--train)','var(--raw)','var(--ema)','var(--short)','var(--sample)'];
+let mode='BPE',rows=[],active,series=[],points=[],cursor=0,xformat=String,chartX=null,chartY=null;
+const fmt=x=>x.toLocaleString('zh-CN'), f4=x=>x.toFixed(4);
+function options(){
+  rows=all.filter(r=>r.unit===mode);
+  by('bpe').setAttribute('aria-pressed',String(mode==='BPE'));by('byte').setAttribute('aria-pressed',String(mode==='Byte'));
+  by('run').replaceChildren(...rows.map(r=>new Option(r.name+' · '+r.title,r.name)));
+  by('meta').textContent=(mode==='BPE'?'原词表 10,000 项 · 247,825 个预测目标':'256 个字节值与 1 个结束符 · 1,025,075 个预测目标')+' · '+rows.length+' 组实验';
+  by('caption').textContent=mode==='BPE'?'每个 BPE token 的自然对数损失，越低越好。点击实验编号可查看过程。':'每个字节或结束符的自然对数损失。计分单位变了，数值不能与原 BPE 损失直接比较。';
+  choose([...rows].sort((a,b)=>a.val64-b.val64)[0].name);
+}
+function choose(name){
+  active=rows.find(i=>i.name===name);const r=active;by('run').value=r.name;
+  by('title').textContent=r.name+' · '+r.title;
+  by('summary').innerHTML='<span>完整验证 · 窗口 64</span>'+f4(r.val64);
+  const entries=[['参数量',(r.params/1e6).toFixed(2)+' M'],['层数 / 宽度',r.layers+' / '+r.width],['批量 × 窗口',r.bs+' × '+r.ctx],['峰值学习率',r.lr],['种子',r.seed]];
+  by('params').innerHTML=entries.map(([a,b])=>'<span>'+a+'<b>'+b+'</b></span>').join('');
+  by('insight').textContent=r.desc;
+  by('source').textContent='曲线计分范围为'+r.coverage+'，每个'+(mode==='BPE'?' BPE token':'字节或结束符')+'的平均交叉熵。';
+  const labels=[r.trainLabel,'验证 '+r.ctx,'EMA '+r.ctx,'附加验证 64','单批验证 512 个目标'];
+  series=labels.map((s,i)=>({label:s,color:colors[i],i,show:i!==4,pts:i===4?r.draw:r.curve.filter(p=>p[i+1]!=null).map(p=>[p[0],p[i+1]])})).filter(s=>s.pts.length);
+  by('legend').replaceChildren();
+  series.forEach(s=>{const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.checked=s.show;
+    const line=document.createElement('i');line.style.background=s.color;
+    if(s.i===4){line.style.height='7px';line.style.width='7px';line.style.borderRadius='50%';}
+    label.append(check,line,document.createTextNode(s.label));by('legend').append(label);
+    check.addEventListener('change',()=>{if(!check.checked && series.filter(t=>t.show).length<2){check.checked=true;return;}
+      s.show=check.checked;label.classList.toggle('off',!s.show);plot(true);});
+    label.classList.toggle('off',!s.show);
+  });
+  plot(true);table();
+}
+function table(){
+  const order=by('order').value;
+  const sorted=[...rows].sort((a,b)=>order==='name'?a.name.localeCompare(b.name,'zh-CN',{numeric:true}):a[order]-b[order]);
+  const min=Math.min(...rows.map(x=>x.val64));by('body').replaceChildren();
+  for(const r of sorted){
+    const tr=document.createElement('tr');if(r===active)tr.className='sel';
+    const a=document.createElement('button');a.textContent=r.name;a.type='button';a.addEventListener('click',()=>{choose(r.name);by('run').focus();by('run').scrollIntoView({block:'center'});});
+    tr.insertCell().append(a);
+    [r.title,(r.params/1e6).toFixed(2),(r.trained/1e6).toFixed(2),r.shown,fmt(r.step),f4(r.val64),r.ctx,f4(r.val)].forEach((v,j)=>{let td=tr.insertCell();td.textContent=v;if(j===5 && r.val64===min)td.className='min';});
+    by('body').append(tr);
+  }
+}
+function plot(reset=false){
+  const svg=by('plot'),width=svg.clientWidth||640,height=svg.clientHeight||300, l=42,rr=width-18,b=height-32,t=14;
+  const visible=series.filter(s=>s.show),values=visible.flatMap(s=>s.pts.map(v=>v[1]));
+  points=[...new Set(visible.flatMap(s=>s.pts.map(v=>v[0])))].sort((a,b)=>a-b);
+  const n=points.length, maxX=points[n-1],minX=0;
+  const lo=Math.min(...values),hi=Math.max(...values),span=Math.max(.06,hi-lo);
+  const step=10**Math.floor(Math.log10(span/4)),scale=[1,2,2.5,5,10].find(k=>k*step>=span/5)*step||step*10;
+  const minY=Math.max(0,Math.floor((lo-.03*span)/scale)*scale),maxY=Math.ceil((hi+.05*span)/scale)*scale;
+  chartX=v=>l+(rr-l)*(v-minX)/Math.max(1,maxX-minX);chartY=v=>b-(b-t)*(v-minY)/(maxY-minY);
+  const ticks=width<480?3:5, tokenMode=by('axis').value==='tokens';
+  xformat=v=>tokenMode?(v*active.ctx*active.bs/1e6).toFixed(2)+' M':fmt(Math.round(v));
+  let markup='<title>'+active.name+'，训练与验证交叉熵</title>';
+  for(let y=minY;y<maxY+scale*.001;y+=scale){
+    const yy=chartY(y);markup+='<line x1="'+l+'" x2="'+rr+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="'+(l-8)+'" y="'+(yy+4)+'" text-anchor="end">'+y.toFixed(scale<.1?3:scale<1?2:1)+'</text>';
+  }
+  for(let i=0;i<=ticks;i++){
+    const v=maxX*i/ticks;markup+='<text text-anchor="'+(i===0?'start':i===ticks?'end':'middle')+'" x="'+chartX(v)+'" y="'+(height-8)+'">'+xformat(v)+'</text>';
+  }
+  for(const s of [...visible].reverse()){
+    if(s.i!==4)markup+='<polyline points="'+s.pts.map(([x,y])=>chartX(x)+','+chartY(y)).join(' ')+'" fill="none" stroke="'+s.color+'" stroke-linejoin="round" stroke-width="2.2" '+(s.i===3?'stroke-dasharray="6 4"':'')+'/>';
+    for(const [x,y] of s.pts){if(s.pts.length>120 && s.i!==4)continue;
+      markup+='<circle cx="'+chartX(x)+'" cy="'+chartY(y)+'" r="'+(s.i===4?1.6:2.7)+'" fill="'+s.color+'"><title>'+s.label+' · '+fmt(x)+' 步 · '+f4(y)+'</title></circle>';}
+  }
+  svg.innerHTML=markup+'<g id="tracker" pointer-events="none"></g>';
+  by('point').max=n-1;setPoint(reset?n-1:Math.min(cursor,n-1));
+}
+function setPoint(i){
+  cursor=i;by('point').value=i;const step=points[i],xx=chartX(step);
+  let mark='<line x1="'+xx+'" x2="'+xx+'" y1="8" y2="'+(by('plot').clientHeight-30)+'" stroke="var(--sub)" stroke-dasharray="2 4"/>';
+  const details=['<b>'+fmt(step)+' 步</b>','<span>'+fmt(step*active.ctx*active.bs)+' 个目标</span>'];
+  for(const s of series.filter(t=>t.show)){
+    const p=s.pts.find(q=>q[0]===step);if(!p)continue;
+    mark+='<circle cx="'+xx+'" cy="'+chartY(p[1])+'" r="4" fill="'+s.color+'" stroke="var(--bg)" stroke-width="1.5"/>';
+    details.push('<span>'+s.label+' <b>'+f4(p[1])+'</b></span>');
+  }
+  by('tracker').innerHTML=mark;by('values').innerHTML=details.join('');by('point').setAttribute('aria-valuetext',by('values').textContent);
+}
+function move(ev){
+  const x=ev.clientX-by('plot').getBoundingClientRect().left;
+  let j=0;for(let i=1;i<points.length;i++){if(Math.abs(chartX(points[i])-x)<Math.abs(chartX(points[j])-x))j=i;}
+  if(cursor!==j)setPoint(j);
+}
+by('point').addEventListener('input',e=>setPoint(+e.target.value));
+by('plot').addEventListener('pointermove',move);by('plot').addEventListener('pointerdown',move);
+by('run').addEventListener('change',e=>choose(e.target.value));by('axis').addEventListener('change',()=>plot());by('order').addEventListener('change',table);
+by('bpe').onclick=()=>{mode='BPE';options();};by('byte').onclick=()=>{mode='Byte';options();};by('byte').hidden=!all.some(r=>r.unit==='Byte');
+options();new ResizeObserver(()=>plot()).observe(by('plot'));
+</script>
+</body>
+</html>

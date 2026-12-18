@@ -1,0 +1,23 @@
+{
+  "clean": {
+    "bpe": 39999989,
+    "bytes_including_eot": 165772592,
+    "eot": 206768,
+    "sha256": "dbb00b812212af3bf6bbe9af1f0f117de6752f61c329658dad49252a8df8b9b5",
+    "targets_per_bpe": 4.144316018294806
+  },
+  "valid_sample": {
+    "bpe": 247826,
+    "bytes_including_eot": 1025076,
+    "eot": 1293,
+    "sha256": "a2210b5ab919daa52a0d637be1d11c30d52f8038ff6ac34ddeca2a06f3b22112",
+    "targets_per_bpe": 4.136285685463533
+  },
+  "dev": {
+    "bpe": 479360,
+    "bytes_including_eot": 1988492,
+    "eot": 2500,
+    "sha256": "e563c8cda8f35ff61475450278a6f76bdb51774a7ab645b5dddf4013a14804b5",
+    "targets_per_bpe": 4.14822919774115
+  }
+}

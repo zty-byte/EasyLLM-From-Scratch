@@ -1,0 +1,42 @@
+{
+  "checkpoint": "D1.pt",
+  "run": "weights",
+  "file": "dev.npy",
+  "data_sha256": "94139d1cd2a42a3ec20b36ba5e96d4e367b20a8a3a37e76879cdcc839f848e5d",
+  "length": 64,
+  "stride": 64,
+  "amp": false,
+  "metrics": [
+    {
+      "temperature": 0.94,
+      "tokens": 479359,
+      "loss": 1.55840068532026,
+      "ppl": 4.751216475293233
+    },
+    {
+      "temperature": 0.97,
+      "tokens": 479359,
+      "loss": 1.5556339391997716,
+      "ppl": 4.738089233788824
+    },
+    {
+      "temperature": 1.0,
+      "tokens": 479359,
+      "loss": 1.5558603709817587,
+      "ppl": 4.739162209250534
+    },
+    {
+      "temperature": 1.03,
+      "tokens": 479359,
+      "loss": 1.5589984995988602,
+      "ppl": 4.754057669511503
+    },
+    {
+      "temperature": 1.06,
+      "tokens": 479359,
+      "loss": 1.5649845053130618,
+      "ppl": 4.782600830418532
+    }
+  ],
+  "seconds": 8.088331099992502
+}

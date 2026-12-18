@@ -1,0 +1,25 @@
+{
+  "13": {
+    "max_error": 7.867813110351562e-06,
+    "mean_error": 1.1517332723087748e-06,
+    "loss_diff": 4.76837158203125e-07,
+    "future_leak": 0.0
+  },
+  "64": {
+    "max_error": 1.33514404296875e-05,
+    "mean_error": 1.3792576964988257e-06,
+    "loss_diff": 0.0,
+    "future_leak": 0.0,
+    "orig_val": 1.6945049675490116,
+    "fast_val": 1.694504973869371
+  },
+  "512": {
+    "max_error": 2.2292137145996094e-05,
+    "mean_error": 1.718862677080324e-06,
+    "loss_diff": 1.1920928955078125e-07,
+    "future_leak": 0.0,
+    "orig_val": 1.3337060565635175,
+    "fast_val": 1.3337060716375697
+  },
+  "roundtrip": "Original load_checkpoint and optimized loader passed"
+}

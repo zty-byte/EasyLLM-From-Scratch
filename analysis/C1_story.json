@@ -1,0 +1,18 @@
+{
+  "run": "C1",
+  "checkpoint": "ema.pt",
+  "data": "valid_sample.npy",
+  "context": 256,
+  "stride": 64,
+  "amp": false,
+  "metrics": [
+    {
+      "temperature": 1.0,
+      "tokens": 247825,
+      "loss": 1.4894213265534102,
+      "ppl": 4.434528632413019
+    }
+  ],
+  "top1": 0.6207606173711289,
+  "seconds": 6.163299399995594
+}

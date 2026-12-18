@@ -1,0 +1,110 @@
+{
+  "lr-sweep-peak1.2e-3-s42": {
+    "batch_min": 3.604550361633301,
+    "batch_min_step": 600,
+    "min_full": 3.950430819774752,
+    "min_full_step": 600,
+    "batch_at_best": 3.604550361633301,
+    "end_batch": 3.604550361633301,
+    "end_full": 3.950430819774752,
+    "n_checkpoints": 1,
+    "mae": 0.3458804581414512,
+    "max_absolute": 0.3458804581414512
+  },
+  "lr-sweep-peak1e-2-s42": {
+    "batch_min": 3.720231056213379,
+    "batch_min_step": 600,
+    "min_full": 4.103552409235324,
+    "min_full_step": 600,
+    "batch_at_best": 3.720231056213379,
+    "end_batch": 3.720231056213379,
+    "end_full": 4.103552409235324,
+    "n_checkpoints": 1,
+    "mae": 0.3833213530219455,
+    "max_absolute": 0.3833213530219455
+  },
+  "lr-sweep-peak2.4e-3-s42": {
+    "batch_min": 3.483599901199341,
+    "batch_min_step": 600,
+    "min_full": 3.8167418119546395,
+    "min_full_step": 600,
+    "batch_at_best": 3.483599901199341,
+    "end_batch": 3.483599901199341,
+    "end_full": 3.8167418119546395,
+    "n_checkpoints": 1,
+    "mae": 0.33314191075529864,
+    "max_absolute": 0.33314191075529864
+  },
+  "lr-sweep-peak3e-4-s42": {
+    "batch_min": 4.526791095733643,
+    "batch_min_step": 600,
+    "min_full": 4.866146127849225,
+    "min_full_step": 600,
+    "batch_at_best": 4.526791095733643,
+    "end_batch": 4.526791095733643,
+    "end_full": 4.866146127849225,
+    "n_checkpoints": 1,
+    "mae": 0.3393550321155825,
+    "max_absolute": 0.3393550321155825
+  },
+  "lr-sweep-peak4.8e-3-s42": {
+    "batch_min": 3.5864880084991455,
+    "batch_min_step": 600,
+    "min_full": 3.8876682518985777,
+    "min_full_step": 600,
+    "batch_at_best": 3.5864880084991455,
+    "end_batch": 3.5864880084991455,
+    "end_full": 3.8876682518985777,
+    "n_checkpoints": 1,
+    "mae": 0.30118024339943217,
+    "max_absolute": 0.30118024339943217
+  },
+  "lr-sweep-peak6e-4-s42": {
+    "batch_min": 3.9221858978271484,
+    "batch_min_step": 600,
+    "min_full": 4.285886031316663,
+    "min_full_step": 600,
+    "batch_at_best": 3.9221858978271484,
+    "end_batch": 3.9221858978271484,
+    "end_full": 4.285886031316663,
+    "n_checkpoints": 1,
+    "mae": 0.36370013348951424,
+    "max_absolute": 0.36370013348951424
+  },
+  "lr1.2e-3-10000steps-s42": {
+    "batch_min": 2.680145263671875,
+    "batch_min_step": 2900,
+    "min_full": 3.404119548737023,
+    "min_full_step": 3500,
+    "batch_at_best": 3.243460178375244,
+    "end_batch": 4.144612789154053,
+    "end_full": 3.754569339857932,
+    "n_checkpoints": 20,
+    "mae": 0.22629223047684519,
+    "max_absolute": 0.4428227174573589
+  },
+  "lr2.4e-3-5000steps-s42": {
+    "batch_min": 2.741366386413574,
+    "batch_min_step": 2900,
+    "min_full": 3.384699786386511,
+    "min_full_step": 4000,
+    "batch_at_best": 3.3212571144104004,
+    "end_batch": 3.593141794204712,
+    "end_full": 3.40616903100212,
+    "n_checkpoints": 10,
+    "mae": 0.1816552666751071,
+    "max_absolute": 0.33354878503751095
+  },
+  "rtx5060-sample-120": {
+    "batch_min": 5.769270896911621,
+    "batch_min_step": 120,
+    "min_full": 5.90049097415478,
+    "min_full_step": 120,
+    "batch_at_best": 5.769270896911621,
+    "end_batch": 5.769270896911621,
+    "end_full": 5.90049097415478,
+    "n_checkpoints": 1,
+    "mae": 0.13122007724315932,
+    "max_absolute": 0.13122007724315932
+  }
+}

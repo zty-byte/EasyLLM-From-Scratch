@@ -1,0 +1,9 @@
+{
+  "data": "pool100000000",
+  "name": "A1",
+  "steps": 5000,
+  "peak": 0.0024,
+  "warm": 60,
+  "val_interval": 25,
+  "seed": 42
+}

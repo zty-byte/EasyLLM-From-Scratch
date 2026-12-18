@@ -1,0 +1,19 @@
+{
+  "checkpoint": "D1_12000.pt",
+  "run": "analysis",
+  "file": "valid_sample.npy",
+  "data_sha256": "f0343f2dc92def59e2171fb19fd645bf8089231cf91c379eb9c180350c6873f7",
+  "length": 512,
+  "stride": 512,
+  "amp": false,
+  "metrics": [
+    {
+      "temperature": 1.0,
+      "tokens": 247825,
+      "loss": 1.3213550350870515,
+      "ppl": 3.748497282811065
+    }
+  ],
+  "seconds": 119.56532470000093,
+  "top1": 0.6502653081811762
+}

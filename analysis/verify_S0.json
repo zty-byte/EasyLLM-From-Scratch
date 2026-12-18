@@ -1,0 +1,17 @@
+{
+  "13": {
+    "max_error": 1.1444091796875e-05,
+    "mean_error": 1.422048171662027e-06,
+    "loss_diff": 4.76837158203125e-07,
+    "future_leak": 0.0
+  },
+  "64": {
+    "max_error": 1.430511474609375e-05,
+    "mean_error": 1.473518977945787e-06,
+    "loss_diff": 1.430511474609375e-06,
+    "future_leak": 0.0,
+    "orig_val": 2.0121438283804522,
+    "fast_val": 2.0121438288254208
+  },
+  "roundtrip": "Original load_checkpoint and optimized loader passed"
+}

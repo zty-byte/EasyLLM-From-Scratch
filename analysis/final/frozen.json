@@ -1,0 +1,18 @@
+{
+  "models": {
+    "S0.pt": "83b4e21fb911136134db522d9ef23a445acfba10dac0f32fe705d5d495dab5ae",
+    "S1.pt": "33d28aab2fb0e5d5d5ad121a511468d4c25feeff6490e611a24e6bb386ccc6ab",
+    "S2.pt": "bef30dbade39dd5aa6c0e389fda0f586ef6daf80c18974c69d700c8c3edfa20d",
+    "D1.pt": "b9175acf75399d000e212a36415d1d59b54509d34b0e0761db1cf7ff4d901483",
+    "pairs.npz": "70a97db9469257797e4b8863a27860cd6a607a045fd86b4fff4953a43f085a77"
+  },
+  "dev_loss": {
+    "S0.pt": 2.0358536004420356,
+    "S1.pt": 1.7597745299540688,
+    "S2.pt": 1.7156700181061162,
+    "D1.pt": 1.5558603709817511
+  },
+  "primary": "D1.pt",
+  "blend_sha256": "11f1b918d8738e0e08421c48b802ace69acb3a2e3db38bb3ea716351eb3ee49e",
+  "metrics": "64 all models; 512 for S1/S2/D1; story reset stride 64 for D1"
+}

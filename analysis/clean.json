@@ -1,0 +1,8 @@
+{
+  "clean_tokens": 525947987,
+  "clean_stories": 2717476,
+  "sha256": "bd9734e35e4ae2e0718b93bd3ccfd3ab264eea15ae9cbb530af25c3b0c457046",
+  "valid_sample_overlap": 0,
+  "dev_overlap": 0,
+  "test_overlap": 0
+}
